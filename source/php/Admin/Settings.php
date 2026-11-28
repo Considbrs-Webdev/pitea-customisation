@@ -40,11 +40,11 @@ class Settings
             new ExternalContentTab(),
             new ColorPickerPermissionsTab(),
             new CustomerFeedbackTab(),
+            new MatomoTab(),
             new ReadSpeakerTab(),
             new QuickExitTab(),
             new LatestEventsTab(),
             new PagePermissionsTab(),
-            new MatomoTab(),
         ];
 
         add_action('admin_menu', [$this, 'addMenuPage']);
