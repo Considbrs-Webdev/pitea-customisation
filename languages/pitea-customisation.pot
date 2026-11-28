@@ -984,3 +984,51 @@ msgstr ""
 #: source/php/Admin/Tabs/ExternalContentTab.php
 msgid "Manage noticeboard integrations"
 msgstr ""
+
+#: source/php/Admin/Tabs/MatomoTab.php
+msgid "Blocking mode"
+msgstr ""
+
+#: source/php/Admin/Tabs/MatomoTab.php
+msgid "Consent banner. Output as the first script in the page head. Leave empty to disable."
+msgstr ""
+
+#: source/php/Admin/Tabs/MatomoTab.php
+msgid "Container"
+msgstr ""
+
+#: source/php/Admin/Tabs/MatomoTab.php
+msgid "Cookiebot"
+msgstr ""
+
+#: source/php/Admin/Tabs/MatomoTab.php
+msgid "Could not find a valid value in one of the fields. Nothing was saved."
+msgstr ""
+
+#: source/php/Admin/Tabs/MatomoTab.php
+msgid "Matomo & Cookiebot"
+msgstr ""
+
+#: source/php/Admin/Tabs/MatomoTab.php
+msgid "Matomo Analytics is started by the trigger \"Custom Event – cookie_consent_statistics\", which is fired when the visitor accepts statistics cookies in Cookiebot. The container is loaded regardless of consent; the tags decide what runs. The container entered here applies to this installation only. Leave empty to disable."
+msgstr ""
+
+#: source/php/Admin/Tabs/MatomoTab.php
+msgid "Matomo Tag Manager"
+msgstr ""
+
+#: source/php/Admin/Tabs/MatomoTab.php
+msgid "Paste the container JS URL (https://…/js/container_XXXX.js) or the whole Matomo Tag Manager install code. Only the URL is stored."
+msgstr ""
+
+#: source/php/Admin/Tabs/MatomoTab.php
+msgid "Paste the Cookiebot domain group ID (data-cbid) or the whole banner script. Only the ID is stored."
+msgstr ""
+
+#: source/php/Admin/Tabs/MatomoTab.php
+msgid "Automatic (data-blockingmode=\"auto\")"
+msgstr ""
+
+#: source/php/Admin/Tabs/MatomoTab.php
+msgid "Manual"
+msgstr ""

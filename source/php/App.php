@@ -50,6 +50,7 @@ class App
             Customisations\PostsTaxonomyFilterModal::class,
             Customisations\FontAwesome::class,
             Customisations\Headers::class,
+            Customisations\Cookiebot::class,
             Customisations\Matomo::class,
             Customisations\Navigation::class,
             Customisations\DocumentTitle::class,

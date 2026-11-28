@@ -995,3 +995,51 @@ msgstr "Installera och aktivera modularity-noticeboard version 1.1.0 eller senar
 #: source/php/Admin/Tabs/ExternalContentTab.php
 msgid "Manage noticeboard integrations"
 msgstr "Hantera integrationer för anslagstavlan"
+
+#: source/php/Admin/Tabs/MatomoTab.php
+msgid "Blocking mode"
+msgstr "Blockeringsläge"
+
+#: source/php/Admin/Tabs/MatomoTab.php
+msgid "Consent banner. Output as the first script in the page head. Leave empty to disable."
+msgstr "Samtyckesbanner. Skrivs ut som första script i sidans head. Lämna tomt för att stänga av."
+
+#: source/php/Admin/Tabs/MatomoTab.php
+msgid "Container"
+msgstr "Container"
+
+#: source/php/Admin/Tabs/MatomoTab.php
+msgid "Cookiebot"
+msgstr "Cookiebot"
+
+#: source/php/Admin/Tabs/MatomoTab.php
+msgid "Could not find a valid value in one of the fields. Nothing was saved."
+msgstr "Hittade inget giltigt värde i ett av fälten. Inget sparades."
+
+#: source/php/Admin/Tabs/MatomoTab.php
+msgid "Matomo & Cookiebot"
+msgstr "Matomo & Cookiebot"
+
+#: source/php/Admin/Tabs/MatomoTab.php
+msgid "Matomo Analytics is started by the trigger \"Custom Event – cookie_consent_statistics\", which is fired when the visitor accepts statistics cookies in Cookiebot. The container is loaded regardless of consent; the tags decide what runs. The container entered here applies to this installation only. Leave empty to disable."
+msgstr "Matomo Analytics startas av triggern ”Custom Event – cookie_consent_statistics”, som skickas när besökaren godkänner statistikkakor i Cookiebot. Containern laddas oavsett samtycke; det är taggarna som avgör vad som körs. Containern som anges här gäller bara den här installationen. Lämna tomt för att stänga av."
+
+#: source/php/Admin/Tabs/MatomoTab.php
+msgid "Matomo Tag Manager"
+msgstr "Matomo Tag Manager"
+
+#: source/php/Admin/Tabs/MatomoTab.php
+msgid "Paste the container JS URL (https://…/js/container_XXXX.js) or the whole Matomo Tag Manager install code. Only the URL is stored."
+msgstr "Klistra in container-URL:en (https://…/js/container_XXXX.js) eller hela installationskoden från Matomo Tag Manager. Endast URL:en sparas."
+
+#: source/php/Admin/Tabs/MatomoTab.php
+msgid "Paste the Cookiebot domain group ID (data-cbid) or the whole banner script. Only the ID is stored."
+msgstr "Klistra in Cookiebots domängrupps-ID (data-cbid) eller hela bannerskriptet. Endast ID:t sparas."
+
+#: source/php/Admin/Tabs/MatomoTab.php
+msgid "Automatic (data-blockingmode=\"auto\")"
+msgstr "Automatiskt (data-blockingmode=\"auto\")"
+
+#: source/php/Admin/Tabs/MatomoTab.php
+msgid "Manual"
+msgstr "Manuellt"

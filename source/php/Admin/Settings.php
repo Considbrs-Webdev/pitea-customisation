@@ -9,6 +9,7 @@ use PiteaCustomisation\Admin\Tabs\CustomerFeedbackTab;
 use PiteaCustomisation\Admin\Tabs\ExternalContentTab;
 use PiteaCustomisation\Admin\Tabs\GeneralTab;
 use PiteaCustomisation\Admin\Tabs\LatestEventsTab;
+use PiteaCustomisation\Admin\Tabs\MatomoTab;
 use PiteaCustomisation\Admin\Tabs\PagePermissionsTab;
 use PiteaCustomisation\Admin\Tabs\QuickExitTab;
 use PiteaCustomisation\Admin\Tabs\ReadSpeakerTab;
@@ -43,6 +44,7 @@ class Settings
             new QuickExitTab(),
             new LatestEventsTab(),
             new PagePermissionsTab(),
+            new MatomoTab(),
         ];
 
         add_action('admin_menu', [$this, 'addMenuPage']);

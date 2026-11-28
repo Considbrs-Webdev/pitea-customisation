@@ -2,12 +2,10 @@
 
 namespace PiteaCustomisation\Customisations;
 
+use PiteaCustomisation\Admin\Tabs\MatomoTab;
+
 class Matomo
 {
-    private const CONTAINER_STAGING    = 'container_RoYkVhrI.js';
-    private const CONTAINER_PRODUCTION = 'container_Kl3v51Wa.js';
-    private const MATOMO_BASE_URL      = 'https://beta.pitea.se/js/';
-
     public function __construct()
     {
         add_action('wp_head', [$this, 'outputTagManager'], PHP_INT_MIN);
@@ -15,19 +13,18 @@ class Matomo
 
     public function outputTagManager(): void
     {
-        $container = wp_get_environment_type() === 'production'
-            ? self::CONTAINER_PRODUCTION
-            : self::CONTAINER_STAGING;
-
-        $src = esc_url(self::MATOMO_BASE_URL . $container);
+        $src = esc_url(MatomoTab::getContainerUrl());
+        if ($src === '') {
+            return;
+        }
         ?>
 <!-- Matomo Tag Manager -->
-<script>
+<script data-cookieconsent="ignore">
   var _mtm = window._mtm = window._mtm || [];
   _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Start'});
   (function() {
     var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
-    g.async=true; g.src='<?php echo $src; ?>'; s.parentNode.insertBefore(g,s);
+    g.async=true; g.setAttribute('data-cookieconsent','ignore'); g.src='<?php echo $src; ?>'; s.parentNode.insertBefore(g,s);
   })();
 </script>
 <!-- End Matomo Tag Manager -->
