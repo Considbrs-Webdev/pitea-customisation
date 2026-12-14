@@ -200,7 +200,10 @@
 
       .c-card__body {
         padding: calc(var(--base, 8px) * 4) 0;
-        gap: 0;
+        // Leave gap to the styleguide token. Headings already have
+        // u-margin__y--0, so --c-card--content-gap is the air between
+        // title and text (8px on these inset cards). Zeroing it stacked
+        // the heading on the paragraph.
 
         @media screen and (max-width: 499px) {
           padding: calc(var(--base, 8px) * 4);
