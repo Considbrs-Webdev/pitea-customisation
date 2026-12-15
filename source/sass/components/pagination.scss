@@ -65,8 +65,7 @@
     }
   }
 
-  .post-type-archive-news,
-  .post-type-archive-nyheter,
+  .post-type-archive-nyhet,
   .post-type-archive-lediga-jobb {
     --pagination-button-background: var(--color-darjnalen-light-4);
     --pagination-button-text: var(--color-darjnalen-dark-3);
@@ -78,7 +77,7 @@
     --pagination-button-active-text: var(--color-darjnalen-light-4);
   }
 
-  .s-municipal_event-archive {
+  .post-type-archive-municipal_event {
     --pagination-button-background: var(--color-paren-light-4);
     --pagination-button-text: var(--color-paren-dark-3);
     --pagination-button-disabled-background: var(--color-paren-light-4);

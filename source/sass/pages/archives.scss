@@ -41,7 +41,9 @@
       justify-content: flex-start;
     }
 
-    .s-archive .c-card:not(.c-simpleview-event-card):not(.c-municipal-event-card) {
+    // M7 puts the loop scope on data-scope (`s-archive-list`), not the class `.s-archive`.
+    :is(.s-archive, [data-scope*="s-archive-list"])
+      .c-card:not(.c-simpleview-event-card):not(.c-municipal-event-card) {
       --c-card--shadow-amount: 0;
       --c-card--shadow: none;
       --c-card--shadow-hover: none;
@@ -59,14 +61,15 @@
       }
     }
 
-    .s-archive .c-card:not(.c-simpleview-event-card):not(.c-municipal-event-card) .c-card__body {
+    :is(.s-archive, [data-scope*="s-archive-list"])
+      .c-card:not(.c-simpleview-event-card):not(.c-municipal-event-card)
+      .c-card__body {
       padding-left: 0;
       padding-right: 0;
     }
 
-    .s-news-archive,
-    .s-nyheter-archive,
-    .s-nyhet-archive {
+    // Slug is `nyhet`. M7 does not emit `.s-nyhet-archive` as a class.
+    &.post-type-archive-nyhet {
       --archive-filter-background: var(--color-darjnalen-light-3);
       --c-button--color--primary: var(--color-darjnalen-dark-3);
       --c-button--color--primary-contrast: var(--color-darjnalen-light-4);
@@ -80,7 +83,7 @@
         }
       }
 
-      & > .c-element > .c-element:has(.c-pagination) {
+      [data-scope*="s-nyhet-archive-list"] > .c-element > .c-element:has(.c-pagination) {
         border-top: news-item.item-border();
         margin-top: calc(var(--base, 8px) * 2);
       }
