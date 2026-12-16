@@ -61,11 +61,29 @@
       }
     }
 
+    // Stacked cards stay flush with the image. The row layout is the
+    // styleguide container query (min-width: 500px → flex-direction: row).
+    // There, keep --c-card--inset-padding-x on the side that faces the image
+    // and only zero the outer side. Coloured cards already inset themselves.
     :is(.s-archive, [data-scope*="s-archive-list"])
-      .c-card:not(.c-simpleview-event-card):not(.c-municipal-event-card)
+      .c-card:not(.c-simpleview-event-card):not(.c-municipal-event-card):not(
+        .c-card--has-custom-background
+      ) {
       .c-card__body {
-      padding-left: 0;
-      padding-right: 0;
+        @container (max-width: 499px) {
+          padding-inline: 0;
+        }
+      }
+
+      @container (min-width: 500px) {
+        .c-card__image-container + .c-card__body {
+          padding-inline-end: 0;
+        }
+
+        .c-card__body:has(+ .c-card__image-container) {
+          padding-inline-start: 0;
+        }
+      }
     }
 
     // Slug is `nyhet`. M7 does not emit `.s-nyhet-archive` as a class.
