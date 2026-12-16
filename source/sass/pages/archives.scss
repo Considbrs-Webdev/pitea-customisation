@@ -12,11 +12,8 @@
   .post-type-archive {
     --archive-filter-background: var(--c-card--color--surface, transparent);
     --archive-filter-padding: 36px 30px;
-    --c-field--color--surface: white;
-    --c-field--background-color: white;
-    --c-field--contrast-color: black;
-    --c-button--color--primary: var(--color-base, var(--color--surface-contrast));
-    --c-button--color--primary-contrast: white;
+    --archive-button-primary: var(--color-base, var(--color--surface-contrast));
+    --archive-button-primary-contrast: white;
 
     .s-archive-filter {
       background-color: var(--archive-filter-background);
@@ -24,7 +21,18 @@
       margin-bottom: calc(var(--base, 8px) * 5);
       padding: var(--archive-filter-padding);
 
+      // Municipio 7 sets these straight on .c-button / .c-field (theme layer),
+      // so values inherited from <body> are overridden. Set them on the elements.
+      .c-button {
+        --c-button--color--primary: var(--archive-button-primary);
+        --c-button--color--primary-contrast: var(--archive-button-primary-contrast);
+      }
+
       .c-field {
+        --c-field--color--surface: white;
+        --c-field--background-color: white;
+        --c-field--contrast-color: black;
+
         &__label {
           color: var(--c-field--contrast-color);
           font-size: var(--font-size-label);
@@ -41,8 +49,8 @@
       justify-content: flex-start;
     }
 
-    // M7 puts the loop scope on data-scope (`s-archive-list`), not the class `.s-archive`.
-    :is(.s-archive, [data-scope*="s-archive-list"])
+    // Municipio 7 puts the loop scope on data-scope (`s-archive-list`), not a class.
+    [data-scope*="s-archive-list"]
       .c-card:not(.c-simpleview-event-card):not(.c-municipal-event-card) {
       --c-card--shadow-amount: 0;
       --c-card--shadow: none;
@@ -65,7 +73,7 @@
     // styleguide container query (min-width: 500px → flex-direction: row).
     // There, keep --c-card--inset-padding-x on the side that faces the image
     // and only zero the outer side. Coloured cards already inset themselves.
-    :is(.s-archive, [data-scope*="s-archive-list"])
+    [data-scope*="s-archive-list"]
       .c-card:not(.c-simpleview-event-card):not(.c-municipal-event-card):not(
         .c-card--has-custom-background
       ) {
@@ -86,11 +94,11 @@
       }
     }
 
-    // Slug is `nyhet`. M7 does not emit `.s-nyhet-archive` as a class.
-    &.post-type-archive-nyhet {
+    // Slug is `nyhet`. Scope comes from <body data-scope="s-post-type-nyhet-archive">.
+    &[data-scope*="s-post-type-nyhet-archive"] {
       --archive-filter-background: var(--color-darjnalen-light-3);
-      --c-button--color--primary: var(--color-darjnalen-dark-3);
-      --c-button--color--primary-contrast: var(--color-darjnalen-light-4);
+      --archive-button-primary: var(--color-darjnalen-dark-3);
+      --archive-button-primary-contrast: var(--color-darjnalen-light-4);
 
       @include news-item.base();
 
@@ -107,27 +115,23 @@
       }
     }
 
-    .s-forskola-archive,
-    .s-grundskola-archive,
-    &.post-type-archive-forskola,
-    &.post-type-archive-grundskola {
+    &[data-scope*="s-post-type-forskola-archive"],
+    &[data-scope*="s-post-type-grundskola-archive"] {
       --archive-filter-background: var(--color-darjnalen-light-3);
-      --c-button--color--primary: var(--color-darjnalen-dark-3);
-      --c-button--color--primary-contrast: var(--color-white, #fff);
+      --archive-button-primary: var(--color-darjnalen-dark-3);
+      --archive-button-primary-contrast: var(--color-white, #fff);
     }
 
-    .s-lediga-jobb-archive,
-    &.post-type-archive-lediga-jobb {
+    &[data-scope*="s-post-type-lediga-jobb-archive"] {
       --archive-filter-background: var(--color-darjnalen-light-3);
-      --c-button--color--primary: var(--color-darjnalen-dark-3);
-      --c-button--color--primary-contrast: var(--color-darjnalen-light-4);
+      --archive-button-primary: var(--color-darjnalen-dark-3);
+      --archive-button-primary-contrast: var(--color-darjnalen-light-4);
     }
 
-    .s-noticeboard_notice-archive,
-    &.post-type-archive-noticeboard_notice {
+    &[data-scope*="s-post-type-noticeboard_notice-archive"] {
       --archive-filter-background: var(--color-paren-light-3);
-      --c-button--color--primary: var(--color-paren-dark-3);
-      --c-button--color--primary-contrast: var(--color-paren-light-4);
+      --archive-button-primary: var(--color-paren-dark-3);
+      --archive-button-primary-contrast: var(--color-paren-light-4);
 
       @include news-item.base();
 
@@ -138,18 +142,17 @@
       }
     }
 
-    .s-municipal_event-archive,
-    &.post-type-archive-municipal_event {
+    &[data-scope*="s-post-type-municipal_event-archive"] {
       --archive-filter-background: var(--color-paren-light-3);
-      --c-button--color--primary: var(--color-paren-dark-3);
-      --c-button--color--primary-contrast: var(--color-paren-light-4);
+      --archive-button-primary: var(--color-paren-dark-3);
+      --archive-button-primary-contrast: var(--color-paren-light-4);
     }
 
     &.archive-simpleview {
       --archive-filter-background: var(--color-darjnalen-light-3);
       --archive-simpleview-card-background: var(--color-darjnalen-light-4);
-      --c-button--color--primary: var(--color-paren-dark-3);
-      --c-button--color--primary-contrast: var(--color-paren-light-4);
+      --archive-button-primary: var(--color-paren-dark-3);
+      --archive-button-primary-contrast: var(--color-paren-light-4);
 
       .c-simpleview-event-card {
         background-color: var(--archive-simpleview-card-background);
@@ -163,4 +166,14 @@
       }
     }
   }
+}
+
+// Deliberately outside @layer theme: Modularity Noticeboard ships unlayered CSS
+// (`.post-type-archive-noticeboard_notice .c-tags`) using pre-M7 variable names
+// (--c-button-primary-color, --radius-sm) that no longer resolve, and unlayered
+// rules beat any layered rule regardless of specificity.
+.post-type-archive-noticeboard_notice .c-tags {
+  --tag-background: var(--archive-button-primary);
+  --tag-color: var(--archive-button-primary-contrast);
+  --tag-border-radius: var(--border-radius-xsmall);
 }

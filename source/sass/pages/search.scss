@@ -5,8 +5,25 @@
       font-weight: var(--font-weight-heading, 600);
     }
 
+    .ts-search-summary {
+      // padding, not margin: the Typesense stack resets the summary's margin.
+      padding-block: calc(var(--base, 8px) * 3);
+    }
+
+    // Pager buttons take their fill from --ts-color-primary, which no longer resolves to the theme green.
+    .ts-pagination {
+      --ts-color-primary: var(--color--primary);
+      --ts-color-on-primary: var(--color--primary-contrast, #fff);
+    }
+
     .c-badge.c-badge--primary {
-      --ts-badge-radius: 2px;
+      --ts-badge-background: var(--color--primary);
+      --ts-badge-color: var(--color--primary-contrast, #fff);
+      --ts-badge-radius: var(--border-radius-xsmall, 2px);
+      // `.c-group > *` forces `border-radius: 0 !important` in the components layer
+      // and no later layer can beat an earlier layer's !important, so clip the corners.
+      border-radius: var(--ts-badge-radius);
+      clip-path: inset(0 round var(--ts-badge-radius));
     }
 
     .ts-search-results {
@@ -23,20 +40,26 @@
         max-width: 100%;
       }
 
+      // Flat hits: no box, a divider above each hit, text flush with the column.
       .c-card {
-        --c-card--color--surface: var(--search-hit-default-background);
+        --c-card--color--surface: transparent;
         --c-card--border-radius: 0;
-        background-color: var(--search-hit-default-background);
-        border-bottom: 1px solid var(--color-darjnalen-light-2);
+        background-color: transparent;
+        border: 0;
+        border-top: 1px solid var(--color-stain-light-3);
         border-radius: 0;
+
+        .c-card__body {
+          padding-block: calc(var(--base, 8px) * 2.5);
+          padding-inline: 0;
+        }
       }
     }
 
-    p,
-    span {
-      mark {
-        font-weight: 600;
-      }
+    mark {
+      --ts-mark-background: var(--color-darjnalen-light-3);
+      --ts-mark-color: var(--color-darjnalen-dark-3);
+      font-weight: 600;
     }
   }
 
@@ -141,5 +164,15 @@
         }
       }
     }
+  }
+}
+
+// Outside @layer theme on purpose: typesense-search ships unlayered
+// `.ts-search-hit-card__link { text-decoration: none }`, which beats layered rules.
+body.search .ts-search-results {
+  .ts-search-hit-card__link,
+  .ts-breadcrumb-link {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
   }
 }
