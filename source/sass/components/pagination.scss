@@ -65,8 +65,12 @@
     }
   }
 
+  // Green archives. Municipal calendar and Simpleview set their own palettes
+  // in those plugins so this file does not own them.
   .post-type-archive-nyhet,
-  .post-type-archive-lediga-jobb {
+  .post-type-archive-lediga-jobb,
+  .post-type-archive-forskola,
+  .post-type-archive-grundskola {
     --pagination-button-background: var(--color-darjnalen-light-4);
     --pagination-button-text: var(--color-darjnalen-dark-3);
     --pagination-button-disabled-background: var(--color-darjnalen-light-4);
@@ -77,7 +81,7 @@
     --pagination-button-active-text: var(--color-darjnalen-light-4);
   }
 
-  .post-type-archive-municipal_event {
+  .post-type-archive-noticeboard_notice {
     --pagination-button-background: var(--color-paren-light-4);
     --pagination-button-text: var(--color-paren-dark-3);
     --pagination-button-disabled-background: var(--color-paren-light-4);
@@ -87,19 +91,13 @@
     --pagination-button-active-background: var(--color-paren-dark-3);
     --pagination-button-active-text: var(--color-paren-light-4);
   }
+}
 
-  .post-type-archive-forskola,
-  .post-type-archive-grundskola {
-    .c-pagination {
-      --pagination-button-active-background: var(--color-darjnalen-dark-3);
-      --pagination-button-active-text: var(--color-darjnalen-light-4);
-
-      .c-pagination__item--is-active.c-button {
-        .c-button__label-text,
-        .c-button__label-icon {
-          color: var(--pagination-button-active-text);
-        }
-      }
-    }
-  }
+// Outside @layer theme. Municipio sets `.c-button__filled .c-button__label`
+// to the button contrast color inside @layer components, which hides the
+// pagination token set on the button itself. Unlayered inherit wins.
+.c-pagination .c-button .c-button__label,
+.c-pagination .c-button .c-button__label-text,
+.c-pagination .c-button .c-button__label-icon {
+  color: inherit;
 }
