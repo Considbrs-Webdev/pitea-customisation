@@ -196,9 +196,15 @@ body.search .ts-pagination {
   }
 }
 
-// Simpleview event hits should look like every other flat hit. modularity-simpleview-events
-// sets background and radius unlayered through these variables, so reset them unlayered too.
+// Simpleview and municipal calendar event hits should look like every other flat hit.
+// The event plugins set background and radius unlayered through these variables, so reset
+// them unlayered too.
 body.search .ts-search-results .c-card.c-simpleview-event-card {
   --simpleview-card-background: transparent;
   --simpleview-card-border-radius: 0;
+}
+
+body.search .ts-search-results .c-card.c-municipal-event-card {
+  --municipal-card-background: transparent;
+  --municipal-card-border-radius: 0;
 }
