@@ -4,6 +4,8 @@
 
 # Build output
 /dist/
+# Copy of source/sass/general/variables.scss made by build.php
+/data/variables.scss
 
 # IDE
 .idea/
