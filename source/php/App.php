@@ -59,7 +59,6 @@ class App
             Customisations\NestedPagesTitle::class,
             Customisations\News::class,
             Customisations\NewsTemplate::class,
-            Customisations\Pagination::class,
             Customisations\Permissions::class,
             Customisations\Policies::class,
             Customisations\PostTypes::class,

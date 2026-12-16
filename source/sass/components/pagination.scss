@@ -88,37 +88,16 @@
     --pagination-button-active-text: var(--color-paren-light-4);
   }
 
-  // Mobile pagination: show first, active, last pages with ellipses
-  @media (max-width: 767px) {
+  .post-type-archive-forskola,
+  .post-type-archive-grundskola {
     .c-pagination {
-      .c-pagination__list
-        > .c-pagination__item.u-display--none\@xs:not(.c-pagination__item--previous):not(
-          .c-pagination__item--next
-        ):not(.c-pagination__page-wrapper) {
-        display: flex;
-      }
+      --pagination-button-active-background: var(--color-darjnalen-dark-3);
+      --pagination-button-active-text: var(--color-darjnalen-light-4);
 
-      .c-pagination__list > .c-pagination__item:has(.c-icon--more-horiz) {
-        display: flex;
-      }
-
-      .c-pagination__pages .c-pagination__item {
-        display: none;
-
-        &:has(.c-pagination__item--is-active) {
-          display: flex;
-        }
-      }
-
-      &[data-show-page-1="true"] {
-        .c-pagination__pages .c-pagination__item[data-js-pagination-index="1"] {
-          display: flex;
-        }
-      }
-
-      &[data-show-last-page="true"] {
-        .c-pagination__pages .c-pagination__item:last-child {
-          display: flex;
+      .c-pagination__item--is-active.c-button {
+        .c-button__label-text,
+        .c-button__label-icon {
+          color: var(--pagination-button-active-text);
         }
       }
     }

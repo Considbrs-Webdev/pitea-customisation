@@ -8,6 +8,14 @@ class CustomerFeedback
 {
     private string $metaKey = '_customer_feedback_exclude';
 
+    /**
+     * Listing archives that never show the form. The mount-page checkbox is not
+     * enough: on these archives global $post is a school from the loop.
+     *
+     * @var list<string>
+     */
+    private const ALWAYS_EXCLUDED_ARCHIVE_POST_TYPES = ['forskola', 'grundskola'];
+
     public function __construct()
     {
         add_filter('CustomerFeedback/post_types', array($this, 'hideCustomerFeedbackOnStartpage'));
@@ -56,14 +64,17 @@ class CustomerFeedback
     /**
      * Hide the customer feedback form on posts where it has been individually excluded.
      *
+     * On a post type archive the checkbox belongs to the mount page. Global $post
+     * is an item from the listing loop, so it is not used here.
+     *
      * @param array|null $postTypes
      * @return array|null
      */
     public function hideCustomerFeedbackOnExcludedPost($postTypes)
     {
-        global $post;
+        $postId = $this->getFeedbackExcludePostId();
 
-        if (is_a($post, 'WP_Post') && get_post_meta($post->ID, $this->metaKey, true)) {
+        if ($postId > 0 && get_post_meta($postId, $this->metaKey, true)) {
             return [];
         }
 
@@ -87,7 +98,10 @@ class CustomerFeedback
             return [];
         }
 
-        $excludedArchivePostTypes = CustomerFeedbackTab::getExcludedArchivePostTypes();
+        $excludedArchivePostTypes = array_merge(
+            CustomerFeedbackTab::getExcludedArchivePostTypes(),
+            self::ALWAYS_EXCLUDED_ARCHIVE_POST_TYPES
+        );
         if ($this->isExcludedPostTypeArchive($excludedArchivePostTypes)) {
             return [];
         }
@@ -254,12 +268,56 @@ class CustomerFeedback
     }
 
     /**
+     * Post ID whose exclude checkbox applies to this request.
+     *
+     * Singular views use the current post. Archives use the mount page for the
+     * queried post type (page_for_{postType}), never the loop item.
+     */
+    private function getFeedbackExcludePostId(): int
+    {
+        if (!is_admin() && is_post_type_archive()) {
+            foreach ($this->currentArchivePostTypes() as $postType) {
+                $pageId = (int) get_option('page_for_' . $postType);
+                if ($pageId > 0) {
+                    return $pageId;
+                }
+            }
+
+            return 0;
+        }
+
+        global $post;
+
+        return is_a($post, 'WP_Post') ? (int) $post->ID : 0;
+    }
+
+    /**
      * @param array<int, string> $excludedPostTypes
      */
     private function isExcludedPostTypeArchive(array $excludedPostTypes): bool
     {
         if ($excludedPostTypes === [] || !is_post_type_archive()) {
             return false;
+        }
+
+        foreach ($this->currentArchivePostTypes() as $postType) {
+            if (in_array(sanitize_key($postType), $excludedPostTypes, true)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Archive post type slugs from the main query, not from global $post.
+     *
+     * @return list<string>
+     */
+    private function currentArchivePostTypes(): array
+    {
+        if (!is_post_type_archive()) {
+            return [];
         }
 
         $archivePostTypes = [];
@@ -280,12 +338,6 @@ class CustomerFeedback
             $archivePostTypes[] = $queriedObject->name;
         }
 
-        foreach ($archivePostTypes as $postType) {
-            if (in_array(sanitize_key($postType), $excludedPostTypes, true)) {
-                return true;
-            }
-        }
-
-        return false;
+        return $archivePostTypes;
     }
 }
